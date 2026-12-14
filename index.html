@@ -940,11 +940,7 @@
         <div class="auth-screen">
           <div style="font-size:2.4rem;margin-bottom:8px;">🔐</div>
           <h1>StudyCool — כניסה למאושרים בלבד</h1>
-          <p>התחבר עם חשבון Google שלך. אם זו הפעם הראשונה שלך, הבקשה תישלח אוטומטית לאישור אלעד.</p>
-          <button class="btn-google" id="btn-google-login">
-            <span>🔵</span><span>התחבר עם Google</span>
-          </button>
-          <div class="divider">או התחברות מהירה עם קישור למייל (Magic Link)</div>
+          <p>הזן את כתובת המייל שלך ונשלח לך קישור כניסה חד-פעמי. אם זו הפעם הראשונה שלך, הבקשה תישלח אוטומטית לאישור אלעד.</p>
           <form class="magic-form" id="magic-form">
             <input type="email" id="magic-email" placeholder="your@gmail.com" required dir="ltr" />
             <button type="submit" class="btn-lg btn-teal" style="padding:10px 14px;">שלח קישור</button>
@@ -952,15 +948,6 @@
           ${infoMsg ? `<p style="color:#0f766e;font-weight:700;margin-top:14px;">${escapeHtml(infoMsg)}</p>` : ""}
         </div>
       `);
-
-      document.getElementById("btn-google-login").onclick = async () => {
-        const redirectTo = window.location.origin + window.location.pathname;
-        const { error } = await sb.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo }
-        });
-        if (error) renderLoginScreen("שגיאה בהתחברות Google (ודא שספק Google מופעל ב-Supabase): " + error.message);
-      };
 
       document.getElementById("magic-form").onsubmit = async (e) => {
         e.preventDefault();
